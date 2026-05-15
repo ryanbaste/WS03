@@ -1,0 +1,17 @@
+{
+    "name": "ryanbaste/ws03",
+    "description": "PHP learning project",
+    "authors": [
+        {
+            "name": "Ryan Busty Pras",
+            "email": "parasbusty@gmail.com",
+            "role": "Developer"
+        }
+    ],
+   "autoload": {
+    "psr-4": {
+        "Framework\\": "Framework/",
+        "App\\": "App/"
+    }
+   }
+}

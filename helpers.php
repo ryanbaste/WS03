@@ -2,17 +2,24 @@
 
 function basePath($path = '')
 {
-    return __DIR__. '/' . $path;
+    return __DIR__ . '/' . $path;
 }
 
-function loadView($name)
+function loadView($name, $data = [])
 {
-    require basePath("Views/{$name}.view.php");
+    $viewPath = basePath("App/Views/{$name}.view.php");
+
+    if (file_exists($viewPath)) {
+        extract($data);
+        require $viewPath;
+    } else {
+        echo "View '{$name}' not found.";
+    }
 }
 
 function loadPartial($name)
 {
-    $partialPath = basePath("Views/Partials/{$name}.php");
+    $partialPath = basePath("App/Views/Partials/{$name}.php");
 
     if (file_exists($partialPath)) {
         require $partialPath;
@@ -27,3 +34,10 @@ function inspect($value)
     print_r($value);
     echo '</pre>';
 }
+
+
+function formatSalary($salary)
+{
+    return '$' . number_format(floatval($salary));
+}
+
