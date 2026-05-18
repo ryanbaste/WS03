@@ -4,11 +4,14 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 require __DIR__ . '/../vendor/autoload.php';
-require '../helpers.php';
 
 use Framework\Database;
 use Framework\Router;
+use Framework\Session;
 
+Session::start();
+
+require '../helpers.php';
 
 
 $config = require basePath('Config/db.php');
@@ -32,4 +35,3 @@ $uri = $uri === '' ? '/' : $uri;
 
 
 $router->route($uri);
-

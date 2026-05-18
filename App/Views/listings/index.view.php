@@ -7,20 +7,37 @@ loadPartial('navbar');
 
 <section class="jobs-section">
     <div class="container mx-auto max-w-6xl px-4">
-        <div class="jobs-section-header">
+        <div class="jobs-section-header" data-scroll>
             <span class="jobs-section-badge">All Opportunities</span>
             <h1 class="jobs-section-title">Browse All Jobs</h1>
+            
+            <?php loadPartial('message') ?>
+
             <p class="jobs-section-subtitle">
                 Explore available openings across engineering, design, marketing, and data roles.
             </p>
+
+            <!-- Search Form -->
+            <form action="/WS03/Public/listings/search" method="GET" class="hero-search-form" id="listing-search-form">
+                <div class="search-input-group">
+                    <i class="fa fa-search search-icon"></i>
+                    <input type="text" name="keyword" class="search-input" placeholder="Job title, keyword, or company" id="search-keyword">
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-input-group">
+                    <i class="fa fa-map-marker-alt search-icon"></i>
+                    <input type="text" name="location" class="search-input" placeholder="City or state" id="search-location">
+                </div>
+                <button type="submit" class="search-btn" id="search-submit">Search</button>
+            </form>
         </div>
 
         <div class="jobs-grid">
             <?php foreach($listings as $listing) : ?>
-            <article class="job-card" style="animation-delay: 0.05s;">
+            <article class="job-card" data-scroll style="animation-delay: 0.05s;">
                 <div class="job-card-content">
                     <div class="job-card-top">
-                        <span class="job-card-category"><?= $listing->title ?></span>
+                        <span class="job-card-category"><?= $listing->company ?></span>
                         <span class="job-badge badge-local">Local</span>
                     </div>
                     <h3 class="job-card-title"><?=$listing->title ?></h3>
